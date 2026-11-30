@@ -1,15 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../composant/Header';
+import Footer from '../composant/Footer';
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	noindex?: boolean;
+}
+
+const {
+	title = 'ASEOEV',
+	description = "Association ASEOEV",
+	image = '/favicon.svg',
+	noindex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(image, Astro.site);
+
+const organizationSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'NGO',
+	name: 'ASEOEV',
+	url: Astro.site?.toString(),
+	logo: new URL('/favicon.svg', Astro.site).toString(),
+	description,
+};
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={canonicalURL} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:site_name" content="ASEOEV" />
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageURL} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={canonicalURL} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
 	</head>
 	<body>
-		<slot />
+		<Header client:load />
+		<main class="pt-16 lg:pt-19">
+			<slot />
+		</main>
+		<Footer client:load />
 	</body>
 </html>
 
