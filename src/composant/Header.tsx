@@ -40,29 +40,31 @@ export default function Header() {
     }, [])
 
     return (
-        <header className={`w-full fixed top-0 left-0 z-100 bg-black transition-transform duration-300 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
-            <div className="h-16 lg:h-19 px-4 lg:px-8 flex items-center justify-between">
-                <a href="/" className="flex items-center gap-3">
-                    <span className="w-12.5 h-12.5 rounded-full bg-white" />
-                    <span className="text-white font-semibold tracking-wide">ASEOEV</span>
-                </a>
+        <header className="w-full fixed top-0 left-0 z-100">
+            <div className={`bg-black transition-transform duration-300 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
+                <div className="h-16 lg:h-19 px-4 lg:px-8 flex items-center justify-between">
+                    <a href="/" className="flex items-center gap-3">
+                        <span className="w-12.5 h-12.5 rounded-full bg-white" />
+                        <span className="text-white font-semibold tracking-wide">ASEOEV</span>
+                    </a>
 
-                <div className="flex items-center gap-8">
-                    <nav className="hidden lg:flex items-center gap-8">
-                    <Dropdown title="À propos" items={aPropos} />
-                    <Dropdown title="Nos actions" items={nosActions} />
-                    <a href="/evenements" className="text-white text-sm hover:text-yellow-400">Événements</a>
-                    <a href="/contact" className="text-white text-sm hover:text-yellow-400">Contactez-nous</a>
-                </nav>
+                    <div className="flex items-center gap-8">
+                        <nav className="hidden lg:flex items-center gap-8">
+                        <Dropdown title="À propos" items={aPropos} />
+                        <Dropdown title="Nos actions" items={nosActions} />
+                        <a href="/evenements" className="text-white text-sm hover:text-yellow-400">Événements</a>
+                        <a href="/contact" className="text-white text-sm hover:text-yellow-400">Contactez-nous</a>
+                    </nav>
 
-                <div className="hidden lg:block">
-                    <a href="/don" className="px-6 py-2 rounded-full bg-yellow-400 text-black text-sm font-semibold">Faire un don</a>
+                    <div className="hidden lg:block">
+                        <a href="/don" className="px-6 py-2 rounded-full bg-yellow-400 text-black text-sm font-semibold">Faire un don</a>
+                    </div>
+                    </div>
+
+                    <button onClick={() => setMenu(true)} className="lg:hidden text-white" aria-label="Ouvrir le menu">
+                        <RiMenuFill className="w-7 h-7" />
+                    </button>
                 </div>
-                </div>
-
-                <button onClick={() => setMenu(true)} className="lg:hidden text-white" aria-label="Ouvrir le menu">
-                    <RiMenuFill className="w-7 h-7" />
-                </button>
             </div>
 
             {menu && <MobileMenu onClose={() => setMenu(false)} />}
