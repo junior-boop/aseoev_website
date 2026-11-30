@@ -20,13 +20,27 @@ const nosActions: MenuItem[] = [
 
 export default function Header() {
     const [menu, setMenu] = useState(false)
+    const [hidden, setHidden] = useState(false)
 
     useEffect(() => {
         document.body.style.overflow = menu ? "hidden" : "auto"
     }, [menu])
 
+    useEffect(() => {
+        let lastY = window.scrollY
+
+        const handleScroll = () => {
+            const y = window.scrollY
+            setHidden(y > lastY && y > 100)
+            lastY = y
+        }
+
+        window.addEventListener("scroll", handleScroll, { passive: true })
+        return () => window.removeEventListener("scroll", handleScroll)
+    }, [])
+
     return (
-        <header className="w-full fixed top-0 left-0 z-[100] bg-black">
+        <header className={`w-full fixed top-0 left-0 z-100 bg-black transition-transform duration-300 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
             <div className="h-16 lg:h-19 px-4 lg:px-8 flex items-center justify-between">
                 <a href="/" className="flex items-center gap-3">
                     <span className="w-12.5 h-12.5 rounded-full bg-white" />
