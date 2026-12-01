@@ -41,7 +41,7 @@ export default function Footer() {
                     <div className="flex flex-col gap-4">
                         <a href="/" className="flex items-center gap-3">
                             <span className="w-12.5 h-12.5 rounded-full bg-white" />
-                            <span className="text-white font-semibold tracking-wide">ASEOEV</span>
+                            <span className="text-white font-semibold tracking-wide" style={{ lineHeight: 1.1 }}>ASEOEV<br/>CAMEROUN</span>
                         </a>
                         <p className="font-inter text-sm text-gray-400 max-w-80">
                             Nous encadrons les orphelins et les enfants vulnérables pour leur offrir les moyens de construire leur avenir.
