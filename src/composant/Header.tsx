@@ -45,7 +45,7 @@ export default function Header() {
                 <div className="h-16 lg:h-19 px-4 lg:px-8 flex items-center justify-between">
                     <a href="/" className="flex items-center gap-3">
                         <span className="w-12.5 h-12.5 rounded-full bg-white" />
-                        <span className="text-white font-semibold tracking-wide">ASEOEV</span>
+                        <span className="text-white font-semibold tracking-wide" style={{ lineHeight : 1.1}}>ASEOEV<br/>CAMEROUN</span>
                     </a>
 
                     <div className="flex items-center gap-8">

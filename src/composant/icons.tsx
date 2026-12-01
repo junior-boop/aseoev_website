@@ -4,6 +4,7 @@ export {
     RiArrowDropDownLine,
     RiArrowLeftLine,
     RiArrowRightLine,
+    RiArrowRightSLine,
     RiArrowRightUpLine,
     RiCloseLargeFill,
     RiFacebookFill,

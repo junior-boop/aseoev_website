@@ -1,0 +1,39 @@
+import bannerImage from "../assets/image_test.jpeg"
+import Banner from "../composant/Banner"
+import Cta from "../composant/Cta"
+import Engagements from "../composant/Engagements"
+import ImageText from "../composant/ImageText"
+import Impact from "../composant/Impact"
+import PageHeader from "../composant/PageHeader"
+
+export default function NosEngagements() {
+    return (
+        <div>
+            <PageHeader
+                title="Nos engagements"
+                breadcrumbs={[
+                    { label: "Accueil", href: "/" },
+                    { label: "À propos" },
+                    { label: "Nos engagements" },
+                ]}
+            />
+
+            <Banner title="Des engagements concrets pour protéger chaque enfant" image={bannerImage.src} />
+
+            <ImageText
+                imagePosition="left"
+                title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                paragraphs={[
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+                    "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
+                ]}
+            />
+
+            <Engagements />
+
+            <Impact />
+
+            <Cta />
+        </div>
+    )
+}
